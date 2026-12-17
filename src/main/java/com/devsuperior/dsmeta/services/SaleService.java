@@ -3,8 +3,10 @@ package com.devsuperior.dsmeta.services;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 
+import com.devsuperior.dsmeta.dto.SaleSummaryDTO;
 import com.devsuperior.dsmeta.projections.ReportProjection;
 import com.devsuperior.dsmeta.projections.SummaryProjection;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,12 +38,13 @@ public class SaleService {
 		return repository.search1(min, max, name, pageable);
 	}
 
-	//BUSCA PAGINADA - SUMÁRIO POR VENDEDOR
-	public Page<SummaryProjection> salesSummary(String minDate, String maxDate, Pageable pageable){
+	public List<SaleSummaryDTO> salesSummary(String minDate, String maxDate) {
 		LocalDate today = LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
-		LocalDate max = maxDate.isBlank() ? today : LocalDate.parse(maxDate);
-		LocalDate min = minDate.isBlank() ? max.minusYears(1L) : LocalDate.parse(minDate);
-		return repository.search2(min, max, pageable);
+		LocalDate max = "".equals(maxDate) ? today : LocalDate.parse(maxDate);
+		LocalDate min = "".equals(minDate) ? max.minusYears(1L) : LocalDate.parse(minDate);
+
+		List<SummaryProjection> result = repository.search2(min, max);
+		return result.stream().map(x -> new SaleSummaryDTO(x)).toList();
 	}
 }
 

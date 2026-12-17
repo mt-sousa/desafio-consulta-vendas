@@ -10,6 +10,7 @@ import com.devsuperior.dsmeta.entities.Sale;
 import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface SaleRepository extends JpaRepository<Sale, Long> {
 
@@ -29,5 +30,5 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
             "INNER JOIN tb_sales ON tb_sales.seller_id = tb_seller.id " +
             "WHERE tb_sales.date BETWEEN :min AND :max " +
             "GROUP BY tb_seller.name ")
-    Page<SummaryProjection> search2(LocalDate min, LocalDate max, Pageable pageable);
+    List<SummaryProjection> search2(LocalDate min, LocalDate max);
 }

@@ -1,5 +1,6 @@
 package com.devsuperior.dsmeta.controllers;
 
+import com.devsuperior.dsmeta.dto.SaleSummaryDTO;
 import com.devsuperior.dsmeta.projections.ReportProjection;
 import com.devsuperior.dsmeta.projections.SummaryProjection;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.devsuperior.dsmeta.dto.SaleMinDTO;
 import com.devsuperior.dsmeta.services.SaleService;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/sales")
@@ -34,11 +37,11 @@ public class SaleController {
 	}
 
 	@GetMapping(value = "/summary")
-	public ResponseEntity<Page<SummaryProjection>> getSummary(
+	public ResponseEntity<List<SaleSummaryDTO>> getSummary(
 			@RequestParam(name = "minDate", defaultValue = "") String minDate,
-			@RequestParam(name = "maxDate", defaultValue = "") String maxDate,
-			Pageable pageable) {
-		Page<SummaryProjection> page = service.salesSummary(minDate, maxDate, pageable);
-		return ResponseEntity.ok(page);
+			@RequestParam(name = "maxDate", defaultValue = "") String maxDate)
+			{
+		List<SaleSummaryDTO> list = service.salesSummary(minDate, maxDate);
+		return ResponseEntity.ok(list);
 	}
 }
